@@ -1,3 +1,5 @@
+import columnImage from './assets/colomn.png';
+
 const navigation = [
   { href: '#about', label: 'О себе' },
   { href: '#gallery', label: 'Галерея' },
@@ -41,9 +43,8 @@ export default function App() {
             </p>
             <a className="button" href="#gallery">Смотреть галерею</a>
           </div>
-          <div className="hero-art" aria-hidden="true">
-            <div className="art-shape" />
-            <span>3D / ART</span>
+          <div className="hero-art">
+            <img src={columnImage} alt="3D-модель каменной колонны с красной сеткой" />
           </div>
         </section>
 
