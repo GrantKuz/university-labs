@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import useApiList from '../hooks/useApiList.js';
 import ArtworkViewer from './ArtworkViewer.jsx';
 
@@ -6,6 +6,35 @@ export default function Gallery() {
   const { items: artworks, loading, error, retry } = useApiList('/api/artworks');
   // null – просмотрщик закрыт; число – индекс выбранной работы.
   const [selectedIndex, setSelectedIndex] = useState(null);
+  const trackRef = useRef(null);
+  const [canScroll, setCanScroll] = useState({ left: false, right: false });
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    function updateArrows() {
+      setCanScroll({
+        left: track.scrollLeft > 1,
+        right: track.scrollLeft + track.clientWidth < track.scrollWidth - 1,
+      });
+    }
+    const observer = new ResizeObserver(updateArrows);
+    observer.observe(track);
+    track.addEventListener('scroll', updateArrows);
+    updateArrows();
+    return () => {
+      observer.disconnect();
+      track.removeEventListener('scroll', updateArrows);
+    };
+  }, [loading, error, artworks.length]);
+
+  function scrollGallery(direction) {
+    const track = trackRef.current;
+    const card = track?.firstElementChild;
+    if (!card) return;
+    const step = card.getBoundingClientRect().width + 24;
+    track.scrollBy({ left: direction * step });
+  }
 
   function changeArtwork(step) {
     setSelectedIndex(current => (current + step + artworks.length) % artworks.length);
@@ -23,7 +52,19 @@ export default function Gallery() {
   return (
     <>
       <p className="note">Нажмите на изображение, чтобы рассмотреть работу.</p>
-      <div className="gallery-grid">
+      <div className="gallery-carousel">
+        <button className="gallery-arrow" type="button" aria-label="Предыдущие работы"
+          aria-controls="gallery-track" disabled={!canScroll.left} onClick={() => scrollGallery(-1)}>
+          <span aria-hidden="true">‹</span>
+        </button>
+        <div className="gallery-grid" id="gallery-track" ref={trackRef}
+          role="region" aria-label="Работы в галерее" tabIndex={0}
+          onKeyDown={event => {
+            if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+              event.preventDefault();
+              scrollGallery(event.key === 'ArrowLeft' ? -1 : 1);
+            }
+          }}>
         {artworks.map((artwork, index) => (
           <article className="artwork-card" key={artwork.id}>
             <button
@@ -47,6 +88,11 @@ export default function Gallery() {
             <p className="artwork-description">{artwork.description}</p>
           </article>
         ))}
+        </div>
+        <button className="gallery-arrow" type="button" aria-label="Следующие работы"
+          aria-controls="gallery-track" disabled={!canScroll.right} onClick={() => scrollGallery(1)}>
+          <span aria-hidden="true">›</span>
+        </button>
       </div>
       {selectedIndex !== null && (
         <ArtworkViewer
