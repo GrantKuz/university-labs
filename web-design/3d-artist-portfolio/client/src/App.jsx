@@ -1,4 +1,5 @@
 import columnImage from './assets/colomn.png';
+import Gallery from './components/Gallery.jsx';
 
 const navigation = [
   { href: '#about', label: 'О себе' },
@@ -71,18 +72,9 @@ export default function App() {
                 <p className="eyebrow">Работы</p>
                 <h2 id="gallery-title">Галерея</h2>
               </div>
-              <p>Здесь появятся мои рендеры и короткие описания к ним.</p>
+              <p>Мои 3D-модели: окружение и техника.</p>
             </div>
-            <div className="gallery-preview" aria-label="Места для будущих рендеров">
-              {[1, 2, 3].map(number => (
-                <div className="preview-card" key={number}>
-                  <div className="preview-image" aria-hidden="true">
-                    <span>Рендер {String(number).padStart(2, '0')}</span>
-                  </div>
-                  <p>Место для работы</p>
-                </div>
-              ))}
-            </div>
+            <Gallery />
           </div>
         </section>
 
