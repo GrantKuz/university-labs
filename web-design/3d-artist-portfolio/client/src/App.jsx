@@ -1,5 +1,6 @@
 import columnImage from './assets/colomn.png';
 import Gallery from './components/Gallery.jsx';
+import News from './components/News.jsx';
 
 const navigation = [
   { href: '#about', label: 'О себе' },
@@ -85,8 +86,7 @@ export default function App() {
               <h2 id="news-title">Новости</h2>
             </div>
             <div className="section-copy">
-              <p>Здесь будут появляться новые работы и заметки о проектах.</p>
-              <p className="note">Публикации добавим на следующем этапе работы с данными.</p>
+              <News />
             </div>
           </div>
         </section>

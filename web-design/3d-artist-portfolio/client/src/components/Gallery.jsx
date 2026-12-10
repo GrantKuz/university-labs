@@ -1,14 +1,24 @@
 import { useState } from 'react';
-import artworks from '../data/artworks.js';
+import useApiList from '../hooks/useApiList.js';
 import ArtworkViewer from './ArtworkViewer.jsx';
 
 export default function Gallery() {
+  const { items: artworks, loading, error, retry } = useApiList('/api/artworks');
   // null – просмотрщик закрыт; число – индекс выбранной работы.
   const [selectedIndex, setSelectedIndex] = useState(null);
 
   function changeArtwork(step) {
     setSelectedIndex(current => (current + step + artworks.length) % artworks.length);
   }
+
+  if (loading) return <p className="note" role="status">Загрузка галереи…</p>;
+  if (error) return (
+    <div role="alert">
+      <p>Не удалось загрузить галерею.</p>
+      <button className="viewer-button" type="button" onClick={retry}>Попробовать снова</button>
+    </div>
+  );
+  if (artworks.length === 0) return <p className="note">В галерее пока нет работ.</p>;
 
   return (
     <>
