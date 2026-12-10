@@ -70,7 +70,7 @@ export default function FeedbackForm() {
           {status === 'sending' ? 'Отправка…' : 'Отправить сообщение'}
         </button>
       </fieldset>
-      {status === 'success' && <p className="form-success" role="status">Сообщение отправлено. Спасибо за обращение!</p>}
+      {status === 'success' && <p className="form-success" role="status">Сообщение отправлено. Спасибо!</p>}
       {status === 'invalid' && <p className="form-error" role="alert">Проверьте поля формы.</p>}
       {status === 'error' && <p className="form-error" role="alert">Не удалось отправить сообщение. Попробуйте ещё раз.</p>}
     </form>

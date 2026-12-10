@@ -42,9 +42,9 @@ export default function App() {
         <section className="hero container" aria-labelledby="page-title">
           <div className="hero-copy">
             <p className="eyebrow">Портфолио 3D-художника</p>
-            <h1 id="page-title">Идеи обретают объём</h1>
+            <h1 id="page-title">Мои работы в 3D</h1>
             <p className="lead">
-              Место для моих 3D-работ, новостей о проектах и творческих экспериментов.
+              Здесь собраны мои модели и рендеры.
             </p>
             <a className="button" href="#gallery">Смотреть галерею</a>
           </div>
@@ -61,10 +61,10 @@ export default function App() {
             </div>
             <div className="section-copy">
               <p>
-                Здесь я расскажу о себе, своём подходе к 3D-графике и инструментах,
-                которыми пользуюсь. Позже добавлю несколько слов о том, как создаю работы.
+                Занимаюсь 3D-моделированием в Blender. Делаю модели окружения,
+                техники и небольших предметов. В галерее можно посмотреть готовые рендеры.
               </p>
-              <p className="note">Текст раздела пока служит примером.</p>
+              <p>В новостях пишу об этапах работы: от первых форм до текстур и освещения.</p>
             </div>
           </div>
         </section>
@@ -76,7 +76,7 @@ export default function App() {
                 <p className="eyebrow">Работы</p>
                 <h2 id="gallery-title">Галерея</h2>
               </div>
-              <p>Мои 3D-модели: окружение и техника.</p>
+              <p>Окружение, техника и аксессуары.</p>
             </div>
             <Gallery />
           </div>

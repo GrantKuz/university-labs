@@ -16,7 +16,7 @@ function allowedUrl(value, hosts) {
   }
 }
 
-const text = value => typeof value === 'string' ? value.replaceAll('—', '–') : '';
+const text = value => typeof value === 'string' ? value.replaceAll('\u2014', '–') : '';
 
 export async function searchMuseumArtworks(query) {
   const { data } = await museum.get('/artworks/', {

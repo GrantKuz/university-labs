@@ -16,7 +16,7 @@ export default function Inspiration() {
 
   return (
     <>
-      <p>Предметы из коллекции Кливлендского музея искусств могут подсказать идеи для формы, орнаментов и материалов.</p>
+      <p>В коллекции Кливлендского музея можно найти примеры форм, узоров и материалов для своих моделей.</p>
       <form className="inspiration-search" onSubmit={handleSearch}>
         <div className="form-field">
           <label htmlFor="inspiration-query">Тема поиска</label>
@@ -27,9 +27,9 @@ export default function Inspiration() {
         <button className="button" type="submit" disabled={query.trim().length < 2}>Найти</button>
       </form>
       <p className="note" id="inspiration-hint">Каталог на английском. Например: armor, vase, sculpture.</p>
-      {loading ? <p className="note" role="status">Загрузка произведений…</p> : error ? (
+      {loading ? <p className="note" role="status">Загрузка…</p> : error ? (
         <div role="alert">
-          <p>Не удалось получить произведения из музея. Попробуйте позже.</p>
+          <p>Не удалось загрузить работы из музея. Попробуйте ещё раз.</p>
           <button className="viewer-button" type="button" onClick={retry}>Повторить загрузку</button>
         </div>
       ) : items.length === 0 ? <p role="status">Ничего не найдено. Попробуйте другую тему.</p> : (
@@ -40,7 +40,7 @@ export default function Inspiration() {
               <h3>{item.title}</h3>
               <p>{item.artist}</p>
               {item.date && <p className="note">{item.date}</p>}
-              <a href={item.url} target="_blank" rel="noopener noreferrer">Подробнее в музее</a>
+              <a href={item.url} target="_blank" rel="noopener noreferrer">На сайте музея</a>
             </article>
           ))}
         </div>

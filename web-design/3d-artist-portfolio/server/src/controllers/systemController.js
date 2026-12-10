@@ -4,7 +4,7 @@ export function getHealth(req, res) {
 
 export function getSetup(req, res) {
   res.render('setup', {
-    title: 'Проверка основы проекта',
-    message: 'Express работает, страница сформирована шаблонизатором EJS.',
+    title: 'Проверка сервера',
+    message: 'Сервер работает.',
   });
 }
