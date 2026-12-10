@@ -2,11 +2,13 @@ import columnImage from './assets/colomn.png';
 import Gallery from './components/Gallery.jsx';
 import News from './components/News.jsx';
 import FeedbackForm from './components/FeedbackForm.jsx';
+import Inspiration from './components/Inspiration.jsx';
 
 const navigation = [
   { href: '#about', label: 'О себе' },
   { href: '#gallery', label: 'Галерея' },
   { href: '#news', label: 'Новости' },
+  { href: '#inspiration', label: 'Вдохновение' },
   { href: '#contact', label: 'Связаться' },
 ];
 
@@ -92,7 +94,19 @@ export default function App() {
           </div>
         </section>
 
-        <section className="section contact-section" id="contact" aria-labelledby="contact-title">
+        <section className="section" id="inspiration" aria-labelledby="inspiration-title">
+          <div className="container">
+            <div className="section-heading">
+              <div>
+                <p className="eyebrow">Референсы</p>
+                <h2 id="inspiration-title">Вдохновение</h2>
+              </div>
+            </div>
+            <Inspiration />
+          </div>
+        </section>
+
+        <section className="section section-muted contact-section" id="contact" aria-labelledby="contact-title">
           <div className="container section-grid">
             <div>
               <p className="eyebrow">Общение</p>
