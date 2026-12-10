@@ -83,6 +83,7 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 0; }
 .form-success { color: #b9d1b4; }
 .footer-inner { min-height: 130px; }
 .footer-inner > p { color: #b3b3af; font-size: 0.9rem; margin: 0; }
+.admin-link { color: #b3b3af; text-decoration: underline; text-underline-offset: 4px; }
 
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }

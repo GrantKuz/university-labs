@@ -113,6 +113,7 @@ export default function App() {
           </a>
           <Navigation label="Навигация в подвале" />
           <p>Портфолио 3D-художника</p>
+          <a className="admin-link" href="/admin">Админка</a>
         </div>
       </footer>
     </>

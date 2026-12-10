@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Админка – 3D Artist Portfolio</title>
+    <link rel="stylesheet" href="/styles/admin.css" />
+  </head>
+  <body>
+    <main class="admin-panel">
+      <h1>Админка</h1>
+      <p>Вы вошли как администратор.</p>
+      <a href="/">Открыть портфолио</a>
+      <form method="post" action="/admin/logout">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+        <button type="submit">Выйти</button>
+      </form>
+    </main>
+  </body>
+</html>

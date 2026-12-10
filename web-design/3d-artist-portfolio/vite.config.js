@@ -11,6 +11,8 @@ export default defineConfig({
     strictPort: true,
     proxy: {
       '/api': 'http://127.0.0.1:3000',
+      '/admin': 'http://127.0.0.1:3000',
+      '/styles': 'http://127.0.0.1:3000',
       '/images': 'http://127.0.0.1:3000',
       '/setup': 'http://127.0.0.1:3000',
     },

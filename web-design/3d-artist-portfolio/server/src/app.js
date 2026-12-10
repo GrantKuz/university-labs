@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import systemRoutes from './routes/systemRoutes.js';
 import contentRoutes from './routes/contentRoutes.js';
 import feedbackRoutes from './routes/feedbackRoutes.js';
+import adminRoutes from './routes/adminRoutes.js';
 
 const app = express();
 const clientDirectory = fileURLToPath(new URL('../../dist/client/', import.meta.url));
@@ -16,6 +17,8 @@ app.use(express.urlencoded({ extended: false, limit: '100kb' }));
 app.use(systemRoutes);
 app.use(contentRoutes);
 app.use(feedbackRoutes);
+app.use('/admin', adminRoutes);
+app.use('/styles', express.static(fileURLToPath(new URL('../public/styles/', import.meta.url))));
 app.use('/images', express.static(fileURLToPath(new URL('../public/images/', import.meta.url))));
 app.use(express.static(clientDirectory));
 
