@@ -13,6 +13,8 @@ export default function Gallery() {
     const track = trackRef.current;
     if (!track) return;
     function updateArrows() {
+      const image = track.querySelector('.artwork-image');
+      if (image) track.parentElement.style.setProperty('--gallery-image-height', `${image.getBoundingClientRect().height}px`);
       setCanScroll({
         left: track.scrollLeft > 1,
         right: track.scrollLeft + track.clientWidth < track.scrollWidth - 1,
