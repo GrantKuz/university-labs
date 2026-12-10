@@ -10,6 +10,11 @@
     <main class="admin-panel">
       <h1>Админка</h1>
       <p>Вы вошли как администратор.</p>
+      <nav class="record-actions" aria-label="Разделы админки">
+        <a href="/admin/artworks">Работы</a>
+        <a href="/admin/news">Новости</a>
+        <a href="/admin/messages">Обращения</a>
+      </nav>
       <a href="/">Открыть портфолио</a>
       <form method="post" action="/admin/logout">
         <input type="hidden" name="_csrf" value="<%= csrfToken %>" />

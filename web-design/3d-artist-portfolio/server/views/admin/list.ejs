@@ -1,0 +1,15 @@
+<%- include('header', { title }) %>
+<p><a href="/admin/<%= kind %>/new">Добавить запись</a></p>
+<% if (!items.length) { %><p>Записей пока нет.</p><% } %>
+<% items.forEach(item => { %>
+  <article class="admin-record">
+    <% if (kind === 'artworks') { %><img class="thumbnail" src="<%= item.image %>" alt="<%= item.alt %>" /><% } %>
+    <h2><%= item.title %></h2>
+    <p><%= kind === 'artworks' ? item.category : item.date %></p>
+    <div class="record-actions">
+      <a href="/admin/<%= kind %>/<%= item.id %>/edit">Редактировать</a>
+      <a href="/admin/<%= kind %>/<%= item.id %>/delete">Удалить</a>
+    </div>
+  </article>
+<% }) %>
+<%- include('footer') %>

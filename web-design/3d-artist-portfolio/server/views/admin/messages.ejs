@@ -1,0 +1,11 @@
+<%- include('header', { title }) %>
+<% if (!messages.length) { %><p>Обращений пока нет.</p><% } %>
+<% messages.forEach(message => { %>
+  <article class="admin-record">
+    <h2><%= message.name %></h2>
+    <p>Email: <%= message.email %></p>
+    <time datetime="<%= message.createdAt %>"><%= new Date(message.createdAt).toLocaleString('ru-RU', { timeZone: 'Europe/Moscow' }) %></time>
+    <p class="message-text"><%= message.message %></p>
+  </article>
+<% }) %>
+<%- include('footer') %>

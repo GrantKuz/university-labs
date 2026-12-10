@@ -1,0 +1,9 @@
+<%- include('header', { title }) %>
+<p>Удалить «<%= item.title %>»?</p>
+<% if (kind === 'artworks') { %><p>Запись исчезнет из галереи. Файл изображения останется на диске.</p><% } %>
+<form method="post" action="/admin/<%= kind %>/<%= item.id %>/delete">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+  <button type="submit">Удалить запись</button>
+</form>
+<a href="/admin/<%= kind %>">Отмена</a>
+<%- include('footer') %>

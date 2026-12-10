@@ -1,0 +1,27 @@
+<%- include('header', { title }) %>
+<% if (error) { %><p class="error" role="alert"><%= error %></p><% } %>
+<form method="post" action="/admin/<%= kind %>/<%= item.id ? item.id + '/save' : 'new' %>" <%- kind === 'artworks' ? 'enctype="multipart/form-data"' : '' %>>
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+  <label for="title">Название</label>
+  <input id="title" name="title" value="<%= item.title || '' %>" required maxlength="120" />
+  <% if (kind === 'artworks') { %>
+    <label for="category">Категория</label>
+    <input id="category" name="category" value="<%= item.category || '' %>" required maxlength="60" />
+    <label for="description">Описание</label>
+    <textarea id="description" name="description" rows="4" required maxlength="2000"><%= item.description || '' %></textarea>
+    <label for="alt">Описание изображения для чтения с экрана</label>
+    <input id="alt" name="alt" value="<%= item.alt || '' %>" maxlength="200" />
+    <% if (item.image) { %><img class="thumbnail" src="<%= item.image %>" alt="<%= item.alt || '' %>" /><% } %>
+    <label for="image">Изображение (PNG, JPEG или WebP, до 8 МБ)</label>
+    <input id="image" name="image" type="file" accept="image/png,image/jpeg,image/webp" <%= item.id ? '' : 'required' %> />
+    <% if (item.id) { %><p>Если файл не выбран, текущее изображение сохранится.</p><% } %>
+  <% } else { %>
+    <label for="date">Дата</label>
+    <input id="date" name="date" type="date" value="<%= item.date || '' %>" required />
+    <label for="text">Текст новости</label>
+    <textarea id="text" name="text" rows="7" required maxlength="4000"><%= item.text || '' %></textarea>
+  <% } %>
+  <button type="submit">Сохранить</button>
+</form>
+<a href="/admin/<%= kind %>">Отмена</a>
+<%- include('footer') %>
