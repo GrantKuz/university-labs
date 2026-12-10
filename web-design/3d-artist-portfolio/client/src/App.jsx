@@ -1,6 +1,7 @@
 import columnImage from './assets/colomn.png';
 import Gallery from './components/Gallery.jsx';
 import News from './components/News.jsx';
+import FeedbackForm from './components/FeedbackForm.jsx';
 
 const navigation = [
   { href: '#about', label: 'О себе' },
@@ -98,8 +99,8 @@ export default function App() {
               <h2 id="contact-title">Обратная связь</h2>
             </div>
             <div className="section-copy">
-              <p>Есть вопрос о работе или идея для сотрудничества? Здесь появится форма для сообщения.</p>
-              <p className="note">Форму подключим отдельным шагом.</p>
+              <p>Есть вопрос о работе или идея для сотрудничества? Напишите мне.</p>
+              <FeedbackForm />
             </div>
           </div>
         </section>

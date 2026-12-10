@@ -9,9 +9,9 @@
 
 * { box-sizing: border-box; }
 body { margin: 0; min-width: 320px; }
-button, a { font: inherit; }
+button, a, input, textarea { font: inherit; }
 a { color: inherit; text-decoration: none; }
-a:focus-visible, button:focus-visible { outline: 2px solid #d5afa2; outline-offset: 4px; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid #d5afa2; outline-offset: 4px; }
 h1, h2, p { margin-top: 0; }
 h1, h2 { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; line-height: 1.15; }
 h1 { font-size: clamp(2.7rem, 6vw, 4.5rem); margin-bottom: 24px; }
@@ -68,6 +68,19 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 0; }
 .viewer-button:hover { border-color: #c99e90; }
 .viewer-hint { margin: 16px 0 0; font-size: 0.9rem; color: #b3b3af; }
 .contact-section { border-bottom: 1px solid #414141; }
+.feedback-form fieldset { display: grid; gap: 20px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.form-field { display: grid; gap: 8px; }
+.form-field label { font-size: 1rem; }
+.form-field input, .form-field textarea { width: 100%; min-width: 0; padding: 10px 12px; border: 1px solid #777; border-radius: 3px; background: #252525; color: #ededeb; }
+.form-field textarea { resize: vertical; }
+.form-field [aria-invalid="true"] { border-color: #efad9e; }
+.feedback-form .button { justify-self: start; border: 0; cursor: pointer; }
+.feedback-form fieldset:disabled { opacity: 0.7; }
+.feedback-form fieldset:disabled .button { cursor: wait; transform: none; }
+.feedback-form > p { margin-top: 20px; }
+.form-error { color: #efad9e; font-size: 1rem; }
+.form-error:empty { display: none; }
+.form-success { color: #b9d1b4; }
 .footer-inner { min-height: 130px; }
 .footer-inner > p { color: #b3b3af; font-size: 0.9rem; margin: 0; }
 

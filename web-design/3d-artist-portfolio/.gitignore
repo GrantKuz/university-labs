@@ -4,3 +4,5 @@ dist/
 .env.*
 !.env.example
 *.log
+server/data/messages.json
+server/data/messages.json.tmp

@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import systemRoutes from './routes/systemRoutes.js';
 import contentRoutes from './routes/contentRoutes.js';
+import feedbackRoutes from './routes/feedbackRoutes.js';
 
 const app = express();
 const clientDirectory = fileURLToPath(new URL('../../dist/client/', import.meta.url));
@@ -14,6 +15,7 @@ app.use(express.json({ limit: '100kb' }));
 app.use(express.urlencoded({ extended: false, limit: '100kb' }));
 app.use(systemRoutes);
 app.use(contentRoutes);
+app.use(feedbackRoutes);
 app.use('/images', express.static(fileURLToPath(new URL('../public/images/', import.meta.url))));
 app.use(express.static(clientDirectory));
 
