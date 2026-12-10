@@ -54,7 +54,7 @@ export default function ArtworkViewer({ artwork, position, total, onPrevious, on
         <span className="viewer-counter">{position} из {total}</span>
         <button className="viewer-button" type="button" onClick={onNext}>Следующая</button>
       </div>
-      <p className="viewer-hint">Стрелки — переключить работу. Escape — закрыть.</p>
+      <p className="viewer-hint">Стрелки – переключить работу. Escape – закрыть.</p>
     </dialog>
   );
 }

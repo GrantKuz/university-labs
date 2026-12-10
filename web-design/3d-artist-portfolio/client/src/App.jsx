@@ -27,7 +27,7 @@ export default function App() {
     <>
       <header className="site-header">
         <div className="container header-inner">
-          <a className="brand" href="#top" aria-label="3D Artist Portfolio — наверх">
+          <a className="brand" href="#top" aria-label="3D Artist Portfolio – наверх">
             3D<span>Artist</span>
           </a>
           <Navigation label="Основная навигация" />
@@ -107,7 +107,7 @@ export default function App() {
 
       <footer className="site-footer">
         <div className="container footer-inner">
-          <a className="brand" href="#top" aria-label="3D Artist Portfolio — наверх">
+          <a className="brand" href="#top" aria-label="3D Artist Portfolio – наверх">
             3D<span>Artist</span>
           </a>
           <Navigation label="Навигация в подвале" />

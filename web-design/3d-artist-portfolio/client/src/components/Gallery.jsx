@@ -3,7 +3,7 @@ import artworks from '../data/artworks.js';
 import ArtworkViewer from './ArtworkViewer.jsx';
 
 export default function Gallery() {
-  // null — просмотрщик закрыт; число — индекс выбранной работы.
+  // null – просмотрщик закрыт; число – индекс выбранной работы.
   const [selectedIndex, setSelectedIndex] = useState(null);
 
   function changeArtwork(step) {
