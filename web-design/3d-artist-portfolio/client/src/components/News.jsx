@@ -17,7 +17,7 @@ export default function News() {
   if (news.length === 0) return <p className="note">Новостей пока нет.</p>;
 
   return (
-    <div className="news-list">
+    <div className="news-list" role="region" aria-labelledby="news-title" tabIndex={0}>
       {news.map(item => (
         <article className="news-item" key={item.id}>
           <time className="note" dateTime={item.date}>
