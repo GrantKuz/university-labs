@@ -55,7 +55,9 @@ export default function Gallery() {
       <div className="gallery-carousel">
         <button className="gallery-arrow" type="button" aria-label="Предыдущие работы"
           aria-controls="gallery-track" disabled={!canScroll.left} onClick={() => scrollGallery(-1)}>
-          <span aria-hidden="true">‹</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M16 4 8 12l8 8" />
+          </svg>
         </button>
         <div className="gallery-grid" id="gallery-track" ref={trackRef}
           role="region" aria-label="Работы в галерее" tabIndex={0}
@@ -91,7 +93,9 @@ export default function Gallery() {
         </div>
         <button className="gallery-arrow" type="button" aria-label="Следующие работы"
           aria-controls="gallery-track" disabled={!canScroll.right} onClick={() => scrollGallery(1)}>
-          <span aria-hidden="true">›</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="m8 4 8 8-8 8" />
+          </svg>
         </button>
       </div>
       {selectedIndex !== null && (
