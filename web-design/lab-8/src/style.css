@@ -1,0 +1,4 @@
+body { font: 16px Arial, sans-serif; background: #f4f6fb; color: #20283a; margin: 0; }
+main { max-width: 700px; margin: 40px auto; padding: 24px; background: white; border-radius: 12px; }
+section { margin: 24px 0; } h2 { font-size: 19px; } .track { height: 24px; background: #e4e9f2; border-radius: 12px; overflow: hidden; }
+.fill { height: 100%; background: #4775d1; transition: width 0.1s linear; } button { padding: 8px 16px; cursor: pointer; }
